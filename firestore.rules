@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed(){return request.auth!=null;}
+  function me(){return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;}
+  function active(){return signed()&&exists(/databases/$(database)/documents/users/$(request.auth.uid))&&me().active!=false;}
+  function admin(){return active()&&me().role=='admin';}
+  match /users/{u}{
+   allow read: if signed()&&(request.auth.uid==u||admin());
+   allow create: if admin()&&request.resource.data.role in ['staff','admin'];
+   allow update: if admin()&&request.resource.data.role==resource.data.role;
+   allow delete: if false;
+  }
+  match /onlineTips/{id}{
+   allow read: if admin();
+   allow create: if admin()&&request.resource.data.billAmount is number&&request.resource.data.billAmount>=0
+     &&request.resource.data.paidAmount is number&&request.resource.data.paidAmount>=0
+     &&request.resource.data.date is string&&request.resource.data.reversed==false&&request.resource.data.createdBy==request.auth.uid;
+   allow update: if admin()&&!request.resource.data.diff(resource.data).affectedKeys().hasAny(['createdBy','createdAt']);
+   allow delete: if false;
+  }
+  match /ledger/{id}{
+   allow read: if admin()||(active()&&resource.data.staffUid==request.auth.uid);
+   allow create: if admin()&&request.resource.data.type in ['advance','adjustment']
+     &&request.resource.data.amount is number&&request.resource.data.amount>0&&request.resource.data.reversed==false;
+   allow update: if admin()&&request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reversed','reversedReason','reversedAt','reversedBy']);
+   allow delete: if false;
+  }
+  match /auditLogs/{id}{ allow read, create: if admin(); allow update, delete: if false; }
+  match /meta/{id}{ allow read, write: if admin(); }
+ }
+}

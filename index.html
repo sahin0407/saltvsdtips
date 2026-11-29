@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SALT VSD TIPS TRACKER</title><meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#fafafa;--ink:#161616;--mut:#737373;--line:#efefef;--pri:#dd2a7b;--vio:#8134af;--ok:#00a676;--bad:#ed4956;--warn:#e8890c;--g:linear-gradient(45deg,#f58529,#dd2a7b 45%,#8134af 75%,#515bd4);--sh:0 2px 14px #0000000f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em}h3{font-size:17px;margin-bottom:12px}a{color:var(--pri);font-weight:700}
+input,select{font:inherit;color:var(--ink);background:#f3f3f3;border:1.5px solid transparent;border-radius:14px;padding:10px 14px;width:100%;min-height:46px}
+input:focus,select:focus,button:focus-visible{outline:0;border-color:var(--vio);background:#fff;box-shadow:0 0 0 4px #8134af22}
+input[readonly]{background:#f3f3f3;font-weight:800;font-size:16px}label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:0 0 5px 4px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:99px;padding:10px 22px;font:inherit;font-weight:800;min-height:46px;cursor:pointer;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.g{background:#fff;color:var(--ink);border:1.5px solid #dbdbdb}.btn.sm{min-height:32px;padding:3px 14px;font-size:12px}.btn.red{color:var(--bad)}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.grid,.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.grid{margin-bottom:14px}.grid .card{margin:0}.form{align-items:end}.fld{margin-bottom:12px}
+.stat{border:0;color:#fff;box-shadow:0 10px 24px #00000022}.stat span{font-size:12px;font-weight:700;opacity:.9}.stat b{display:block;font-size:26px;font-weight:800;margin-top:2px;letter-spacing:-.02em}.stat small{opacity:.85}
+.ic{width:34px;height:34px;border-radius:50%;background:#ffffff38;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.hero{background:var(--g);color:#fff;border-radius:26px;padding:24px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;box-shadow:0 16px 36px #dd2a7b3d}
+.hero h2{font-size:26px}.hero small{opacity:.9}.hero .btn{background:#fff;color:var(--ink)}.qa{display:flex;gap:8px;flex-wrap:wrap}
+.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;font-size:12px;margin-right:10px;vertical-align:middle}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 16px;scrollbar-width:none}.stories::-webkit-scrollbar{display:none}
+.story{flex:0 0 70px;text-align:center;background:0;border:0;font:inherit;font-size:11px;font-weight:700;color:var(--ink);cursor:pointer;padding:0}
+.ring{width:68px;height:68px;border-radius:50%;padding:3px;background:var(--g);margin:0 auto 5px}.ring .av{width:100%;height:100%;margin:0;font-size:20px;border:3px solid #fff}.story small{display:block;color:var(--mut);font-weight:600}
+#login{min-height:100vh;max-width:none;margin:0;padding:8vh 16px;background:var(--g)}#login>*{max-width:400px;margin-left:auto;margin-right:auto}
+#login .hero{background:none;box-shadow:none;display:block;text-align:center;padding:10px 0 22px}#login h1{font-size:34px;color:#fff;line-height:1.05}#login small{color:#ffffffd0}#login .card{border:0;border-radius:28px;padding:22px;box-shadow:0 24px 50px #0003}
+#msg{color:var(--bad);min-height:22px;margin:6px 0;font-weight:700}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}header h2{font-size:28px}header .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header input{width:auto;min-height:36px}
+.pill{font-size:12px;font-weight:800;padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line)}.pill.ok{color:var(--ok)}.pill.wait{color:var(--warn)}.pill.off{color:var(--bad)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#ffffffe6;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;overflow-x:auto;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1 0 68px;background:0;border:0;padding:9px 4px;color:#8e8e8e;font:inherit;font-size:11px;font-weight:700;cursor:pointer}nav button i{display:block;font-style:normal;font-size:20px}nav button.on{color:var(--ink)}nav button.on i{color:var(--pri)}
+.brand,.who{display:none}main{padding:16px 14px 100px;max-width:1200px;margin:auto}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--mut);font-weight:700}.n{text-align:right}tr.rev td{opacity:.4;text-decoration:line-through}tr.rev td:last-child{text-decoration:none}
+.bd{padding:2px 10px;border-radius:99px;font-size:11px;font-weight:800}.bd.ok{background:#d9f7ec;color:#007a58}.bd.bad{background:#ffe3e6;color:#c4202e}.bd.w{background:#fff0d6;color:#a45f00}
+.pos{color:var(--bad);font-weight:800}.neg{color:var(--ok);font-weight:800}.mut{color:var(--mut)}
+.bar{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;margin:9px 0;font-size:12px}.bar i{display:block;height:12px;border-radius:99px;background:var(--g)}
+.cols{display:flex;align-items:flex-end;gap:6px;height:150px;overflow-x:auto;padding-top:8px}.col{flex:1;min-width:22px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.col i{width:100%;border-radius:99px 99px 4px 4px;background:linear-gradient(#dd2a7b,#8134af)}.col em{font-size:10px;color:var(--mut);font-style:normal;margin-top:3px}
+.empty{text-align:center;color:var(--mut);padding:26px}.warn{color:var(--warn);font-weight:700;font-size:12px}
+.sk{height:120px;background:linear-gradient(90deg,#f3f3f3,#fff,#f3f3f3);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#161616;color:#fff;padding:12px 20px;border-radius:99px;display:none;z-index:9;font-weight:700;box-shadow:var(--sh)}#toast.err{background:var(--bad)}
+@media(max-width:699px){thead{display:none}table,tbody,tr,td{display:block}tr{border:1px solid var(--line);border-radius:18px;padding:8px 14px;margin-bottom:10px}td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;white-space:normal;text-align:right}td::before{content:attr(data-l);color:var(--mut);font-size:12px;font-weight:700;text-align:left}}
+@media(min-width:900px){nav{top:0;right:auto;width:250px;flex-direction:column;border:0;border-right:1px solid var(--line);padding:22px 14px;overflow:visible;background:#fff}
+nav button{flex:0;text-align:left;display:flex;gap:14px;align-items:center;font-size:15px;padding:12px 16px;border-radius:14px;margin-bottom:2px;color:var(--ink)}nav button i{display:inline;width:22px}nav button.on{background:#f3f3f3}
+.brand{display:block;font-weight:800;font-size:22px;padding:4px 14px 22px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}.who{display:block;margin-top:auto;padding:10px 14px;font-size:12px;color:var(--mut)}main{margin-left:250px;padding:30px 40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<section id="login"><div class="hero"><div><h1>SALT VSD<br>TIPS TRACKER</h1><small>Salt Indian Restaurant, Gachibowli</small></div></div>
+<div class="card"><div class="fld"><label>Employee ID</label><input id="email" inputmode="numeric" autocomplete="username" placeholder="e.g. 28420"></div>
+<div class="fld"><label>Password</label><input id="pass" type="password" autocomplete="current-password"></div>
+<div id="msg"></div><button class="btn" id="go" style="width:100%">Sign in</button>
+<p class="mut" style="text-align:center;margin:14px 0 0">Forgot your password? Ask the Cashier to reset it.</p></div></section>
+<div id="app" hidden><nav><div class="brand">SALT VSD</div><div id="tabs" style="display:contents"></div><div class="who" id="who"></div></nav>
+<main><header><h2 id="title"></h2><div class="r"><span id="sync" class="pill wait">Connecting…</span><input type="month" id="month"><button class="btn g sm" id="pw">Password</button><button class="btn g sm" id="out">Sign out</button></div></header>
+<div id="form"></div><div id="data"></div></main></div><div id="toast"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,updatePassword,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,writeBatch,onSnapshot,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyDjL1O3mLP848y3FY16vVg3QFLgzp9Kkzk",authDomain:"salt-vsd-tips.firebaseapp.com",projectId:"salt-vsd-tips",storageBucket:"salt-vsd-tips.firebasestorage.app",messagingSenderId:"287595906668",appId:"1:287595906668:web:522ddee82f67ab22ca3a49"};
+const METHODS=["Card","UPI","Swiggy","Zomato","Eazydiner"],SOURCES=["Personal UPI Tips","Cash Tips Box"],PURPOSES=["Personal Requirement","Family Emergency","Medical Emergency","Travel Expense","Festival / Personal Expense","Advance Tips","Other"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],val=s=>$(s)?.value||"";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const r2=n=>Math.round((+n+Number.EPSILON)*100)/100;
+const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata"}).format(new Date());
+const sum=(a,f)=>r2(a.reduce((s,x)=>s+f(x),0));
+const group=(a,k,f)=>{const m={};a.forEach(x=>{const g=k(x);m[g]=(m[g]||0)+f(x)});return Object.entries(m).map(([k,v])=>[k,r2(v)])};
+const opts=(a,sel)=>a.map(x=>`<option${x===sel?" selected":""}>${esc(x)}</option>`).join("");
+const uid=()=>crypto.randomUUID();
+const S={user:null,prof:null,month:today().slice(0,7),tab:"",tips:[],led:[],users:[],bk:null,subs:[],busy:0,editId:null,sel:"",key:uid(),lkey:uid()};
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app),isA=()=>S.prof?.role==="admin";
+
+//CALC-START
+/* Closing = Opening + New advances - Adjustments. Opening = every non-reversed entry dated before the month, so balances never reset. */
+function calcBalances(ledger,month,staff){const out={},get=(id,name)=>out[id]||(out[id]={id,name,open:0,adv:0,adj:0});
+ (staff||[]).forEach(s=>get(s.id,s.name));
+ for(const e of ledger){if(e.reversed)continue;const r=get(e.staffUid,e.staffName),m=String(e.date).slice(0,7),sg=e.type==="advance"?1:-1;
+  if(m<month)r.open+=sg*e.amount;else if(m===month){if(sg>0)r.adv+=e.amount;else r.adj+=e.amount}}
+ return Object.values(out).map(r=>({...r,open:r2(r.open),adv:r2(r.adv),adj:r2(r.adj),close:r2(r.open+r.adv-r.adj)}))}
+//CALC-END
+const balOf=id=>r2(S.led.filter(e=>!e.reversed&&e.staffUid===id).reduce((s,e)=>s+(e.type==="advance"?1:-1)*e.amount,0));
+const ok=t=>!t.reversed&&!t.flagged,staffList=()=>S.users,activeStaff=()=>staffList().filter(u=>u.active!==false);
+
+function toast(t,err){const e=$("#toast");e.textContent=t;e.className=err?"err":"";e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3800)}
+function sync(c,t){const e=$("#sync");if(!navigator.onLine){c="off";t="Offline: nothing will save"}e.className="pill "+c;e.textContent=t}
+addEventListener("online",()=>sync("ok","Online"));addEventListener("offline",()=>sync("off"));
+
+/* ---------- Auth ---------- */
+$("#go").onclick=async()=>{$("#msg").style.color="";$("#msg").textContent="";try{await signInWithEmailAndPassword(auth,$("#email").value.trim().toLowerCase()+"@saltvsd.app",$("#pass").value)}catch(e){$("#msg").textContent=(e.code||e.message).replace("auth/","").replace(/-/g," ")}};
+$("#out").onclick=()=>signOut(auth);
+$("#pw").onclick=async()=>{const p=prompt("New password (min 6 characters)");if(!p)return;try{await updatePassword(auth.currentUser,p);toast("Password changed ✔")}catch(e){toast("Not changed: "+(e.code==="auth/requires-recent-login"?"sign out, sign in again, then retry":e.message),1)}};
+onAuthStateChanged(auth,u=>u?boot(u):showLogin());
+function showLogin(){S.subs.forEach(f=>f());S.subs=[];S.user=S.prof=null;$("#app").hidden=true;$("#login").hidden=false}
+async function boot(u){S.user=u;
+ try{const p=await getDoc(doc(db,"users",u.uid));if(!p.exists()||p.data().active===false)throw 0;S.prof=p.data()}
+ catch{await signOut(auth);$("#msg").textContent="No active profile for this login. Ask the Cashier to set up your access.";return}
+ $("#login").hidden=true;$("#app").hidden=false;$("#month").value=S.month;$("#data").innerHTML='<div class="card sk"></div>';
+ $("#who").innerHTML=esc(S.prof.name)+"<br>"+(isA()?"Cashier (Admin)":"Staff");
+ const tabs=isA()?[["dash","▦","Dashboard"],["tips","₹","Online Tips"],["adv","↗","Advances"],["led","☰","Ledger"],["staff","☺","Staff"],["rep","▤","Reports"],["set","⚙","Settings"]]:[["me","☰","My Account"]];
+ $("#tabs").innerHTML=tabs.map(([k,i,v])=>`<button data-tab="${k}"><i>${i}</i>${v}</button>`).join("");
+ $$("[data-tab]").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+ S.subs.forEach(f=>f());S.subs=[];
+ const sub=(q,cb)=>S.subs.push(onSnapshot(q,{includeMetadataChanges:true},s=>{sync(s.metadata.fromCache?"wait":s.metadata.hasPendingWrites?"wait":"ok",s.metadata.fromCache?"Connecting…":s.metadata.hasPendingWrites?"Saving…":"Synced");cb(s.docs.map(d=>({id:d.id,...d.data()})));refresh()},e=>toast("Database error: "+e.message,1)));
+ if(isA()){sub(collection(db,"users"),r=>S.users=r);sub(collection(db,"ledger"),r=>S.led=r);sub(collection(db,"onlineTips"),r=>S.tips=r);
+  S.subs.push(onSnapshot(doc(db,"meta","backup"),s=>{S.bk=s.data();refresh()}))}
+ else sub(query(collection(db,"ledger"),where("staffUid","==",u.uid)),r=>S.led=r);
+ setTab(tabs[0][0])}
+$("#month").onchange=e=>{if(e.target.value){S.month=e.target.value;refresh()}};
+
+/* ---------- UI helpers ---------- */
+const av=n=>`<span class="av" style="background:hsl(${[...n].reduce((a,c)=>a+c.charCodeAt(0),0)*37%360} 62% 46%)">${esc(n.split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase())}</span>`;
+const stories=()=>S.users.length?`<div class="stories">${[...S.users].filter(u=>u.active!==false).sort((a,b)=>balOf(b.id)-balOf(a.id)).slice(0,20).map(u=>`<button class="story" data-view="${u.id}"><div class="ring">${av(u.name)}</div>${esc(u.name.split(" ")[0])}<small>${fmt(balOf(u.id)).replace(".00","")}</small></button>`).join("")}</div>`:"";
+const stat=(l,v,ic,a,b,sub="")=>`<div class="card stat" style="background:linear-gradient(135deg,${a},${b})"><div class="ic">${ic}</div><span>${l}</span><b>${v}</b>${sub?`<small>${sub}</small>`:""}</div>`;
+const empty=t=>`<div class="empty">${t}</div>`;
+const bars=a=>a.length?(m=>a.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${Math.max(3,v/m*100)}%"></i><b>${fmt(v)}</b></div>`).join(""))(Math.max(1,...a.map(x=>x[1]))):empty("No data for this month yet.");
+const cols=(a,lab)=>a.length?(m=>`<div class="cols">${a.map(([k,v])=>`<div class="col" title="${esc(k)}: ${fmt(v)}"><i style="height:${Math.max(4,v/m*88)}%"></i><em>${lab(k)}</em></div>`).join("")}</div>`)(Math.max(1,...a.map(x=>x[1]))):empty("No data yet.");
+const tbl=(h,rows,em)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th${x[0]==="#"?' class="n"':""}>${x.replace(/^#/,"")}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${h.length}">${empty(em)}</td></tr>`}</tbody></table></div>`;
+const stBadge=t=>t.reversed?'<span class="bd bad">Reversed</span>':t.flagged?'<span class="bd w">Needs review</span>':'<span class="bd ok">Active</span>';
+const rowTip=t=>`<tr class="${t.reversed?"rev":""}"><td data-l="Date">${t.date}</td><td data-l="Table">${esc(t.table)}</td><td data-l="Bill no.">${esc(t.billNo)}</td><td class="n" data-l="Bill">${fmt(t.billAmount)}</td><td class="n" data-l="Paid">${fmt(t.paidAmount)}</td><td data-l="Method">${esc(t.method)}</td><td class="n" data-l="Tips">${fmt(t.tips)}</td><td data-l="Remarks">${esc(t.remarks||"–")}</td><td data-l="Status">${stBadge(t)}</td><td data-l="">${t.reversed?"":`<button class="btn g sm" data-edit="${t.id}">Edit</button> <button class="btn g sm red" data-rev="onlineTips:${t.id}">Reverse</button>`}</td></tr>`;
+const rowLed=(e,adm,run)=>`<tr class="${e.reversed?"rev":""}"><td data-l="Date">${e.date}</td><td data-l="Staff">${esc(e.staffName)}</td><td data-l="Type">${e.type==="advance"?"Advance":"Adjustment"}</td><td class="n" data-l="Amount">${fmt(e.amount)}</td><td data-l="Source">${esc(e.source||"–")}</td><td data-l="Purpose">${esc(e.purpose)}${e.reason?": "+esc(e.reason):""}</td><td data-l="Remarks">${esc(e.remarks||"–")}</td>${run!=null?`<td class="n" data-l="Balance">${fmt(run)}</td>`:""}<td data-l="">${e.reversed?'<span class="bd bad">Reversed</span>':adm?`<button class="btn g sm red" data-rev="ledger:${e.id}">Reverse</button>`:""}</td></tr>`;
+const LH=["Date","Staff","Type","#Amount","Source","Purpose","Remarks"];
+const history=(id,adm)=>{let run=0;const L=S.led.filter(e=>e.staffUid===id).sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
+ return tbl([...LH,"#Balance",""],L.map(e=>{if(!e.reversed)run=r2(run+(e.type==="advance"?1:-1)*e.amount);return rowLed(e,adm,run)}).reverse().join(""),"No entries yet.")};
+const balTable=(b,v)=>tbl(["Staff","#Opening","#New advances","#Adjustments","#Closing outstanding",...(v?[""]:[])],b.map(r=>`<tr><td data-l="Staff">${esc(r.name)}</td><td class="n" data-l="Opening">${fmt(r.open)}</td><td class="n" data-l="New advances">${fmt(r.adv)}</td><td class="n" data-l="Adjustments">${fmt(r.adj)}</td><td class="n ${r.close>0?"pos":"neg"}" data-l="Closing">${fmt(r.close)}</td>${v?`<td data-l=""><button class="btn g sm" data-view="${r.id}">View ledger</button></td>`:""}</tr>`).join(""),"No staff added yet.");
+function tipList(){const q=val("#q").toLowerCase(),d=val("#fd"),m=val("#fm"),so=val("#so")||"dd";
+ return S.tips.filter(t=>t.month===S.month&&(!d||t.date===d)&&(!m||t.method===m)&&(!q||(t.table+" "+t.billNo).toLowerCase().includes(q))).sort((a,b)=>so==="da"?a.date.localeCompare(b.date):so==="ad"?b.tips-a.tips:so==="aa"?a.tips-b.tips:b.date.localeCompare(a.date))}
+function advList(){const s=val("#fs"),sr=val("#fsrc"),p=val("#fp2");return S.led.filter(e=>e.type==="advance"&&e.date.slice(0,7)===S.month&&(!s||e.staffUid===s)&&(!sr||e.source===sr)&&(!p||e.purpose===p)).sort((a,b)=>b.date.localeCompare(a.date))}
+const monthLed=()=>S.led.filter(e=>e.date.slice(0,7)===S.month).sort((a,b)=>b.date.localeCompare(a.date));
+
+/* ---------- Views ---------- */
+const TITLES={dash:"Dashboard",tips:"Online Tips",adv:"Staff Advances",led:"Staff Ledger & Adjustments",staff:"Staff Management",rep:"Monthly Reports",set:"Settings & Backup",me:"My Account"};
+const forms={
+ dash:()=>`<div class="hero"><div><small>${new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"long",year:"numeric"})}</small><h2>Welcome back, ${esc(S.prof.name)}</h2></div><div class="qa"><button class="btn" data-go="tips">+ Online tip</button><button class="btn" data-go="adv">+ Advance</button><button class="btn" data-go="led">+ Adjustment</button></div></div>`,
+ tips:()=>`<form class="card form" id="tipForm"><div><label>Date</label><input type="date" name="date" value="${today()}" required></div><div><label>Table number</label><input name="table" required></div><div><label>Bill number</label><input name="billNo" required></div>
+ <div><label>Original bill amount (₹)</label><input type="number" step="0.01" min="0" name="bill" inputmode="decimal" required></div><div><label>Actual amount paid (₹)</label><input type="number" step="0.01" min="0" name="paid" inputmode="decimal" required></div>
+ <div><label>Payment method</label><select name="method">${opts(METHODS)}</select></div><div><label>Tips amount (automatic)</label><input id="tipCalc" readonly value="₹0.00"></div><div><label>Remarks (optional)</label><input name="remarks"></div>
+ <div><button class="btn" id="tipBtn" style="width:100%">Save tip entry</button></div><div class="warn" id="tipWarn" hidden style="grid-column:1/-1">Paid is less than the bill. This will be saved as "Needs review" and left out of totals.</div></form>
+ <div class="card form"><div><label>Search table or bill no.</label><input id="q" data-f></div><div><label>Date</label><input type="date" id="fd" data-f></div><div><label>Method</label><select id="fm" data-f><option value="">All</option>${opts(METHODS)}</select></div>
+ <div><label>Sort by</label><select id="so" data-f><option value="dd">Newest first</option><option value="da">Oldest first</option><option value="ad">Tips high to low</option><option value="aa">Tips low to high</option></select></div><button class="btn g" data-x="tips">Export Excel</button></div>`,
+ adv:()=>`<form class="card form" id="advForm"><div><label>Date</label><input type="date" name="date" value="${today()}" required></div><div><label>Staff name</label><select name="staff" data-staff required></select></div>
+ <div><label>Amount (₹)</label><input type="number" step="0.01" min="0.01" name="amount" inputmode="decimal" required></div><div><label>Source</label><select name="source">${opts(SOURCES)}</select></div>
+ <div><label>Purpose</label><select name="purpose">${opts(PURPOSES)}</select></div><div id="cust" hidden><label>Custom purpose</label><input name="reason"></div><div><label>Remarks (optional)</label><input name="remarks"></div><button class="btn" id="advBtn">Save advance</button></form>
+ <div class="card form"><div><label>Staff</label><select id="fs" data-f data-staff="all"></select></div><div><label>Source</label><select id="fsrc" data-f><option value="">All</option>${opts(SOURCES)}</select></div><div><label>Purpose</label><select id="fp2" data-f><option value="">All</option>${opts(PURPOSES)}</select></div><button class="btn g" data-x="adv">Export Excel</button></div>`,
+ led:()=>`<form class="card form" id="adjForm"><div><label>Staff name</label><select name="staff" data-staff required></select></div><div><label>Adjustment date</label><input type="date" name="date" value="${today()}" required></div>
+ <div><label>Adjustment amount (₹)</label><input type="number" step="0.01" min="0.01" name="amount" inputmode="decimal" required></div><div><label>Remarks</label><input name="remarks"></div><button class="btn" id="adjBtn">Record adjustment</button></form>`,
+ staff:()=>`<div class="card"><h3>Import all staff logins</h3><p class="mut">Choose <b>salt_staff_import.json</b>. Logins are created without signing you out. Existing ones are skipped.</p><input type="file" id="imp" accept=".json"><p id="imps" class="mut"></p></div><form class="card form" id="stForm"><div><label>Staff name</label><input name="name" required></div><div><label>Employee ID (optional)</label><input name="emp"></div><div><label>Login email</label><input type="email" name="email" required></div><div><label>Firebase user UID</label><input name="uid" required></div><button class="btn" id="stBtn">Add staff profile</button></form><p class="mut">First create the login in Firebase Console → Authentication → Add user, then paste that user's UID here. Passwords are never shown in this app.</p>`
+};
+const views={
+ dash:()=>{const T=S.tips.filter(ok),M=T.filter(t=>t.month===S.month),td=T.filter(t=>t.date===today()),b=calcBalances(S.led,S.month,staffList()),fl=S.tips.filter(t=>t.flagged&&!t.reversed).length;
+  return `${stories()}<div class="grid">${stat("Today's online tips",fmt(sum(td,t=>t.tips)),"₹","#4f46e5","#7c3aed")}${stat("This month's tips",fmt(sum(M,t=>t.tips)),"▦","#7c3aed","#c026d3",S.month)}${stat("Transactions",M.length,"#","#0ea5e9","#4f46e5","this month")}${stat("Average per transaction",fmt(M.length?sum(M,t=>t.tips)/M.length:0),"Ø","#10b981","#059669")}${stat("Staff outstanding",fmt(sum(b,r=>r.close)),"↗","#f97316","#e11d48","closing balance")}</div>
+  ${fl?`<div class="card warn">${fl} transaction(s) need review: paid amount is below the bill. Open Online Tips to fix or reverse.</div>`:""}
+  <div class="grid"><div class="card"><h3>Daily tips, ${S.month}</h3>${cols(group(M,t=>t.date,t=>t.tips).sort(),k=>k.slice(8))}</div><div class="card"><h3>Monthly trend</h3>${cols(group(T,t=>t.month,t=>t.tips).sort().slice(-6),k=>k.slice(2))}</div></div>
+  <div class="grid"><div class="card"><h3>By payment method</h3>${bars(group(M,t=>t.method,t=>t.tips))}</div><div class="card"><h3>Advances by purpose</h3>${bars(group(S.led.filter(e=>!e.reversed&&e.type==="advance"&&e.date.slice(0,7)===S.month),e=>e.purpose,e=>e.amount))}</div></div>
+  <div class="card"><h3>Recent transactions</h3>${tbl(["Date","Table","Bill no.","#Bill","#Paid","Method","#Tips","Remarks","Status",""],[...S.tips].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(rowTip).join(""),"No transactions yet. Add your first online tip.")}</div>`},
+ tips:()=>{const all=tipList(),A=all.filter(ok);
+  return `<div class="grid">${stat("Month total tips",fmt(sum(A,t=>t.tips)),"₹","#4f46e5","#7c3aed",A.length+" transactions")}${METHODS.map(m=>stat(m,fmt(sum(A.filter(t=>t.method===m),t=>t.tips)),"•","#7c3aed","#0ea5e9")).join("")}</div>
+  <div class="card"><h3>Transactions</h3>${tbl(["Date","Table","Bill no.","#Bill","#Paid","Method","#Tips","Remarks","Status",""],all.map(rowTip).join(""),"Nothing matches these filters.")}</div>`},
+ adv:()=>{const L=advList(),A=L.filter(e=>!e.reversed);
+  return `<div class="grid">${stat("Total advances",fmt(sum(A,e=>e.amount)),"↗","#f97316","#e11d48",S.month)}${SOURCES.map(s=>stat(s,fmt(sum(A.filter(e=>e.source===s),e=>e.amount)),"•","#4f46e5","#7c3aed")).join("")}</div>
+  <div class="card"><h3>By purpose</h3>${bars(group(A,e=>e.purpose,e=>e.amount))}</div><div class="card"><h3>Advances</h3>${tbl([...LH,""],L.map(e=>rowLed(e,true,null)).join(""),"No advances this month.")}</div>`},
+ led:()=>{const b=calcBalances(S.led,S.month,staffList()),u=S.sel&&S.users.find(x=>x.id===S.sel),r=u&&b.find(x=>x.id===u.id)||{open:0,adv:0,adj:0,close:0};
+  return `<div class="card"><h3>Balances, ${S.month}</h3>${balTable(b,true)}</div>`+(u?`<div class="card"><h3>${esc(u.name)}: full ledger</h3><div class="grid">${stat("Opening",fmt(r.open),"○","#4f46e5","#7c3aed")}${stat("New advances",fmt(r.adv),"+","#f97316","#e11d48")}${stat("Adjustments",fmt(r.adj),"−","#10b981","#059669")}${stat("Outstanding now",fmt(balOf(u.id)),"₹","#e11d48","#f97316","all months")}</div>${history(u.id,true)}</div>`:`<p class="mut">Choose "View ledger" on a staff member to see their full history.</p>`)},
+ staff:()=>`<div class="card"><h3>Staff</h3>${tbl(["Name","ID","Email","UID","Status","#Outstanding",""],staffList().map(u=>`<tr><td data-l="Name">${av(u.name)}${esc(u.name)}${u.role==="admin"?' <span class="bd ok">Admin</span>':""}</td><td data-l="ID">${esc(u.empId||"–")}</td><td data-l="Email">${esc(u.email)}</td><td data-l="UID">${esc(u.id.slice(0,8))}…</td><td data-l="Status">${u.active===false?'<span class="bd bad">Inactive</span>':'<span class="bd ok">Active</span>'}</td><td class="n" data-l="Outstanding">${fmt(balOf(u.id))}</td><td data-l=""><button class="btn g sm" data-view="${u.id}">Ledger</button> <button class="btn g sm" data-tog="${u.id}">${u.active===false?"Activate":"Deactivate"}</button></td></tr>`).join(""),"No staff yet. Add the first profile above.")}</div>`,
+ rep:()=>{const M=S.tips.filter(t=>t.month===S.month&&ok(t)),b=calcBalances(S.led,S.month,staffList());
+  return `<div class="card form"><div><b>Report for ${S.month}</b><br><span class="mut">Change month at the top right.</span></div><button class="btn" data-x="month">Full month Excel</button><button class="btn g" data-x="tips">Tips Excel</button><button class="btn g" data-x="adv">Advances Excel</button></div>
+  <div class="grid">${stat("Total tips",fmt(sum(M,t=>t.tips)),"₹","#4f46e5","#7c3aed")}${stat("Transactions",M.length,"#","#0ea5e9","#4f46e5")}</div>
+  <div class="card"><h3>Staff balances: opening → closing</h3>${balTable(b)}</div>
+  <div class="grid"><div class="card"><h3>Payment-method report</h3>${bars(group(M,t=>t.method,t=>t.tips))}</div><div class="card"><h3>Table-wise report</h3>${bars(group(M,t=>"Table "+t.table,t=>t.tips).sort((a,b)=>b[1]-a[1]).slice(0,10))}</div></div>
+  <div class="card"><h3>Daily report</h3>${tbl(["Date","#Transactions","#Tips"],group(M,t=>t.date,t=>t.tips).sort().reverse().map(([d,v])=>`<tr><td data-l="Date">${d}</td><td class="n" data-l="Transactions">${M.filter(t=>t.date===d).length}</td><td class="n" data-l="Tips">${fmt(v)}</td></tr>`).join(""),"No transactions this month.")}</div>`},
+ set:()=>`<div class="card"><h3>Manual backup</h3><p class="mut">Downloads every tip, ledger entry, staff profile and audit record as one JSON file. Store copies in Drive or email.</p><button class="btn" id="bk">Download full backup</button><p>Last manual backup: <b>${S.bk?.at?.toDate?S.bk.at.toDate().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" by "+esc(S.bk.by):"none yet"}</b></p></div>
+ <div class="card"><h3>Automated daily backups</h3><p class="mut">Daily server-side backups are set up in Google Cloud, not in this app. They need the Blaze plan. See README.md, section 5, for setup, cost and restore steps.</p></div>`,
+ me:()=>{const id=S.user.uid,b=calcBalances(S.led,S.month,[]).find(r=>r.id===id)||{open:0,adv:0,adj:0,close:0};
+  return `<div class="hero"><div><small>${esc(S.prof.name)}</small><h2>Outstanding now: ${fmt(balOf(id))}</h2></div></div><div class="grid">${stat("Opening",fmt(b.open),"○","#4f46e5","#7c3aed",S.month)}${stat("New advances",fmt(b.adv),"+","#f97316","#e11d48")}${stat("Adjustments",fmt(b.adj),"−","#10b981","#059669")}${stat("Closing",fmt(b.close),"₹","#7c3aed","#c026d3")}</div><div class="card"><h3>My advances & adjustments</h3>${history(id,false)}</div>`}
+};
+function setTab(t){S.tab=t;S.editId=null;$$("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("#title").textContent=TITLES[t];$("#form").innerHTML=(forms[t]||(()=>""))();refresh()}
+function refresh(){if(!S.tab)return;
+ $$("[data-staff]").forEach(s=>{const v=s.value||(s.dataset.staff==="all"?"":S.sel);s.innerHTML=`<option value="">${s.dataset.staff==="all"?"All staff":"Select…"}</option>`+activeStaff().map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join("");s.value=v});
+ $("#data").innerHTML=views[S.tab]()}
+
+/* ---------- Actions ---------- */
+function audit(b,action,ref,details){b.set(doc(collection(db,"auditLogs")),{action,ref,details,by:S.user.uid,byName:S.prof.name,at:serverTimestamp()})}
+async function guard(fn,btn){if(S.busy)return;if(!navigator.onLine){toast("You are offline. Nothing was saved.",1);return}S.busy=1;btn&&(btn.disabled=true);
+ try{await fn()}catch(e){toast("Not saved: "+(e.code==="permission-denied"?"permission denied":e.message),1)}finally{S.busy=0;btn&&(btn.disabled=false)}}
+document.addEventListener("input",e=>{
+ if(e.target.closest("#tipForm")){const f=new FormData($("#tipForm")),d=r2((+f.get("paid")||0)-(+f.get("bill")||0));$("#tipCalc").value=fmt(d);$("#tipCalc").style.color=d<0?"var(--bad)":"";$("#tipWarn").hidden=d>=0}
+ if(e.target.closest("[data-f]"))refresh();
+ if(e.target.name==="purpose"&&e.target.closest("#advForm"))$("#cust").hidden=e.target.value!=="Other"});
+document.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),id=e.target.id,btn=e.submitter,fm=e.target;
+ if(id==="tipForm")guard(async()=>{
+  const bill=r2(f.get("bill")),paid=r2(f.get("paid")),date=f.get("date"),billNo=f.get("billNo").trim(),eid=S.editId;
+  if(!(bill>=0)||!(paid>=0)||!date)throw{message:"Check the date and amounts."};
+  const tips=r2(paid-bill),dup=await getDocs(query(collection(db,"onlineTips"),where("date","==",date),where("billNo","==",billNo)));
+  if(dup.docs.some(d=>d.id!==eid&&!d.data().reversed))throw{message:"Bill "+billNo+" is already recorded on "+date+"."};
+  const data={date,month:date.slice(0,7),table:f.get("table").trim(),billNo,billAmount:bill,paidAmount:paid,tips,flagged:tips<0,method:f.get("method"),remarks:f.get("remarks").trim()},b=writeBatch(db),key=eid||S.key;
+  if(eid)b.update(doc(db,"onlineTips",eid),{...data,editedAt:serverTimestamp(),editedBy:S.user.uid});else b.set(doc(db,"onlineTips",key),{...data,reversed:false,createdBy:S.user.uid,createdAt:serverTimestamp()});
+  audit(b,eid?"tip_edited":"tip_created","onlineTips/"+key,{billNo,date,tips});await b.commit();
+  S.key=uid();S.editId=null;fm.reset();fm.date.value=today();$("#tipCalc").value="₹0.00";$("#tipWarn").hidden=true;btn.textContent="Save tip entry";toast(tips<0?"Saved and flagged for review ✔":"Saved on server ✔")},btn);
+ if(id==="advForm")guard(async()=>{
+  const st=staffList().find(s=>s.id===f.get("staff")),amount=r2(f.get("amount")),purpose=f.get("purpose"),reason=f.get("reason").trim();
+  if(!st)throw{message:"Select a staff member."};if(!(amount>0))throw{message:"Enter an amount above zero."};if(purpose==="Other"&&!reason)throw{message:"Type the custom purpose."};
+  const date=f.get("date"),b=writeBatch(db);b.set(doc(db,"ledger",S.lkey),{type:"advance",date,month:date.slice(0,7),staffUid:st.id,staffName:st.name,amount,source:f.get("source"),purpose,reason:purpose==="Other"?reason:"",remarks:f.get("remarks").trim(),reversed:false,createdBy:S.user.uid,createdAt:serverTimestamp()});
+  audit(b,"advance_created","ledger/"+S.lkey,{staff:st.name,amount,date});await b.commit();S.lkey=uid();fm.reset();fm.date.value=today();$("#cust").hidden=true;toast("Advance saved on server ✔")},btn);
+ if(id==="adjForm")guard(async()=>{
+  const st=staffList().find(s=>s.id===f.get("staff")),amount=r2(f.get("amount")),date=f.get("date");
+  if(!st)throw{message:"Select a staff member."};if(!(amount>0))throw{message:"Enter an amount above zero."};
+  const bal=balOf(st.id);if(amount>bal)throw{message:"Adjustment "+fmt(amount)+" is more than the outstanding "+fmt(bal)+"."};
+  const b=writeBatch(db);b.set(doc(db,"ledger",S.lkey),{type:"adjustment",date,month:date.slice(0,7),staffUid:st.id,staffName:st.name,amount,source:"",purpose:"Adjustment",reason:"",remarks:f.get("remarks").trim(),reversed:false,createdBy:S.user.uid,createdAt:serverTimestamp()});
+  audit(b,"adjustment_created","ledger/"+S.lkey,{staff:st.name,amount,date});await b.commit();S.lkey=uid();S.sel=st.id;fm.reset();fm.date.value=today();toast("Adjustment saved on server ✔")},btn);
+ if(id==="stForm")guard(async()=>{
+  const u=f.get("uid").trim();if((await getDoc(doc(db,"users",u))).exists())throw{message:"A profile already exists for this UID."};
+  const b=writeBatch(db);b.set(doc(db,"users",u),{name:f.get("name").trim(),empId:f.get("emp").trim(),email:f.get("email").trim(),role:"staff",active:true,createdAt:serverTimestamp()});
+  audit(b,"staff_created","users/"+u,{name:f.get("name")});await b.commit();fm.reset();toast("Staff profile added ✔")},btn)});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.go)setTab(d.go);
+ if(d.view){S.sel=d.view;setTab("led")}
+ if(d.edit){const x=S.tips.find(y=>y.id===d.edit),fm=$("#tipForm");S.editId=x.id;fm.date.value=x.date;fm.table.value=x.table;fm.billNo.value=x.billNo;fm.bill.value=x.billAmount;fm.paid.value=x.paidAmount;fm.method.value=x.method;fm.remarks.value=x.remarks||"";
+  $("#tipCalc").value=fmt(x.tips);$("#tipBtn").textContent="Update entry";scrollTo({top:0,behavior:"smooth"})}
+ if(d.rev){const [c,id]=d.rev.split(":"),why=prompt("Reason for reversing this entry? (required)");if(!why)return;
+  guard(async()=>{const b=writeBatch(db);b.update(doc(db,c,id),{reversed:true,reversedReason:why,reversedAt:serverTimestamp(),reversedBy:S.user.uid});audit(b,"reversed",c+"/"+id,{why});await b.commit();toast("Entry reversed ✔")},t)}
+ if(d.tog){const u=S.users.find(x=>x.id===d.tog);guard(async()=>{const b=writeBatch(db);b.update(doc(db,"users",u.id),{active:u.active===false});audit(b,"staff_active_changed","users/"+u.id,{active:u.active===false});await b.commit();toast("Staff status updated ✔")},t)}
+ if(d.x)exportX(d.x);
+ if(t.id==="bk")guard(backup,t)});
+const mkProf=(uid,r)=>{const b=writeBatch(db);b.set(doc(db,"users",uid),{name:r.name,empId:r.code,email:r.code+"@saltvsd.app",outlet:r.outlet,role:r.role,active:true,createdAt:serverTimestamp()});audit(b,"staff_created","users/"+uid,{name:r.name});return b.commit()};
+async function importStaff(file){if(!file)return;const rows=JSON.parse(await file.text());if(!confirm("Create logins for "+rows.length+" employees?"))return;
+ const sa=getAuth(initializeApp(cfg,"sec"+Date.now()));let ok=0,skip=0,bad=[];
+ for(const [i,r] of rows.entries()){$("#imps").textContent="Working… "+(i+1)+"/"+rows.length;const em=r.code+"@saltvsd.app";
+  try{const c=await createUserWithEmailAndPassword(sa,em,r.password);await mkProf(c.user.uid,r);ok++}
+  catch(e){if(e.code==="auth/email-already-in-use"){try{const c=await signInWithEmailAndPassword(sa,em,r.password);if((await getDoc(doc(db,"users",c.user.uid))).exists())skip++;else{await mkProf(c.user.uid,r);ok++}}catch{skip++}}else bad.push(r.name+": "+(e.code||e.message))}
+  try{await signOut(sa)}catch{}}
+ $("#imps").textContent="Done: "+ok+" created, "+skip+" already existed, "+bad.length+" failed. "+bad.join("; ")}
+document.addEventListener("change",e=>{if(e.target.id==="imp")importStaff(e.target.files[0])});
+function exportX(kind){const wb=XLSX.utils.book_new(),add=(n,r)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(r.length?r:[{Info:"No data"}]),n);
+ if(kind!=="adv"){const L=tipList().filter(ok);
+  add("Transactions",L.map(t=>({Date:t.date,Table:t.table,BillNo:t.billNo,Method:t.method,BillAmount:t.billAmount,Paid:t.paidAmount,Tips:t.tips,Remarks:t.remarks||""})));
+  add("Daily",group(L,t=>t.date,t=>t.tips).sort().map(([Date,Tips])=>({Date,Transactions:L.filter(t=>t.date===Date).length,Tips})));
+  add("By Method",group(L,t=>t.method,t=>t.tips).map(([Method,Tips])=>({Method,Transactions:L.filter(t=>t.method===Method).length,Tips})));
+  add("By Table",group(L,t=>t.table,t=>t.tips).map(([Table,Tips])=>({Table,Tips})))}
+ if(kind!=="tips"){add("Balances",calcBalances(S.led,S.month,staffList()).map(r=>({Staff:r.name,Opening:r.open,NewAdvances:r.adv,Adjustments:r.adj,ClosingOutstanding:r.close})));
+  add("Advances & Adjustments",(kind==="adv"?advList():monthLed()).filter(e=>!e.reversed).map(e=>({Date:e.date,Staff:e.staffName,Type:e.type,Amount:e.amount,Source:e.source,Purpose:e.purpose,Reason:e.reason,Remarks:e.remarks})))}
+ XLSX.writeFile(wb,`SALT-VSD-${kind}-${S.month}.xlsx`)}
+async function backup(){const out={exportedAt:new Date().toISOString()};
+ for(const c of["onlineTips","ledger","users","auditLogs"])out[c]=(await getDocs(collection(db,c))).docs.map(d=>({id:d.id,data:JSON.parse(JSON.stringify(d.data()))}));
+ const b=writeBatch(db);b.set(doc(db,"meta","backup"),{at:serverTimestamp(),by:S.prof.name});await b.commit();
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));a.download="salt-vsd-backup-"+today()+".json";a.click();toast("Backup downloaded ✔")}
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+</script></body></html>
