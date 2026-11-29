@@ -1,0 +1,338 @@
+[
+ {
+  "name": "Amiya Kumar Swain",
+  "code": "34344",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Amiya@123"
+ },
+ {
+  "name": "Banamali Rout",
+  "code": "34448",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Banamali@123"
+ },
+ {
+  "name": "Anil Kundu",
+  "code": "71770",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Anil@123"
+ },
+ {
+  "name": "Pramod Ram",
+  "code": "79821",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Pramod@123"
+ },
+ {
+  "name": "Jot Singh",
+  "code": "79963",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Jot@123"
+ },
+ {
+  "name": "Shibu Barua",
+  "code": "34432",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Shibu@123"
+ },
+ {
+  "name": "Milan Debnath",
+  "code": "83592",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Milan@123"
+ },
+ {
+  "name": "Deepak Singh Rana",
+  "code": "83732",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Deepak@123"
+ },
+ {
+  "name": "Pradeep Singh",
+  "code": "28465",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Pradeep@123"
+ },
+ {
+  "name": "Biswajit Deb",
+  "code": "29398",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Biswajit@123"
+ },
+ {
+  "name": "Biren Biswal",
+  "code": "100371",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Biren@123"
+ },
+ {
+  "name": "Md. Irfan Ansari",
+  "code": "44386",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Irfan@123"
+ },
+ {
+  "name": "Md Mistar Ansari",
+  "code": "60884",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Mistar@123"
+ },
+ {
+  "name": "Md Wajid",
+  "code": "34590",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Wajid@123"
+ },
+ {
+  "name": "Youraj Chetry",
+  "code": "85673",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Youraj@123"
+ },
+ {
+  "name": "Md Sabir",
+  "code": "81114",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Sabir@123"
+ },
+ {
+  "name": "Chandan Kumar Das",
+  "code": "38358",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Chandan@123"
+ },
+ {
+  "name": "Jivachh Ram",
+  "code": "81112",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Jivachh@123"
+ },
+ {
+  "name": "Koushik Deyasin",
+  "code": "85475",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Koushik@123"
+ },
+ {
+  "name": "Tej Bahadur Chetry",
+  "code": "78416",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Tej@123"
+ },
+ {
+  "name": "Mohan Singh",
+  "code": "60286",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Mohan@123"
+ },
+ {
+  "name": "Raju Tamang",
+  "code": "85670",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Raju@123"
+ },
+ {
+  "name": "Uttam Singh",
+  "code": "34599",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Uttam@123"
+ },
+ {
+  "name": "Prafulla Kumar Jena",
+  "code": "36208",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Prafulla@123"
+ },
+ {
+  "name": "Surya Kanta Sethi",
+  "code": "105422",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Surya@123"
+ },
+ {
+  "name": "Bollarapu Rishwanthi",
+  "code": "35589",
+  "outlet": "SALT HYDERABAD",
+  "role": "staff",
+  "password": "Bollarapu@123"
+ },
+ {
+  "name": "B Lalhmangaihzuala",
+  "code": "80570",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "admin",
+  "password": "Lalhmangaihzuala@123"
+ },
+ {
+  "name": "Orcyla Muivah",
+  "code": "81126",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Orcyla@123"
+ },
+ {
+  "name": "Subrata Sk",
+  "code": "78957",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Subrata@123"
+ },
+ {
+  "name": "Debrata Bagdi",
+  "code": "75234",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Debrata@123"
+ },
+ {
+  "name": "Titu Amgat",
+  "code": "79816",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "admin",
+  "password": "Titu@123"
+ },
+ {
+  "name": "Rabi Debbarma",
+  "code": "35992",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Rabi@123"
+ },
+ {
+  "name": "Rajat Singh",
+  "code": "100887",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Rajat@123"
+ },
+ {
+  "name": "Rakesh Singh",
+  "code": "42585",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Rakesh@123"
+ },
+ {
+  "name": "Suraj Singh",
+  "code": "100895",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Suraj@123"
+ },
+ {
+  "name": "Suresh Singh",
+  "code": "103036",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Suresh@123"
+ },
+ {
+  "name": "Mohit Singh",
+  "code": "64524",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Mohit@123"
+ },
+ {
+  "name": "Mahendra Ram",
+  "code": "60488",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Mahendra@123"
+ },
+ {
+  "name": "M. Salkrishna",
+  "code": "81458",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Salkrishna@123"
+ },
+ {
+  "name": "Subhash Mukhiya",
+  "code": "102990",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Subhash@123"
+ },
+ {
+  "name": "Rocky Debnath",
+  "code": "103906",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Rocky@123"
+ },
+ {
+  "name": "Rajendra",
+  "code": "102621",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Rajendra@123"
+ },
+ {
+  "name": "Susanta Das",
+  "code": "81600",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Susanta@123"
+ },
+ {
+  "name": "Kanoj Kumar",
+  "code": "102054",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Kanoj@123"
+ },
+ {
+  "name": "Ananta Ghosh",
+  "code": "87295",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Ananta@123"
+ },
+ {
+  "name": "Sahin Sk",
+  "code": "28420",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "admin",
+  "password": "Sahin@123"
+ },
+ {
+  "name": "Ravindra",
+  "code": "73501",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Ravindra@123"
+ },
+ {
+  "name": "Yogesh Singh",
+  "code": "105664",
+  "outlet": "SALT VSD HYDERABAD",
+  "role": "staff",
+  "password": "Yogesh@123"
+ }
+]
