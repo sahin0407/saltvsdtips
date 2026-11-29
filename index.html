@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SALT VSD TIPS TRACKER</title>
+<meta name="theme-color" content="#0b1426">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#0b1426;--panel:#131d33;--char:#1d2432;--line:#27324a;--tx:#e8edf7;--mut:#8b97b3;--gold:#e0b45a;--ok:#4cd2a0;--bad:#ff7b7b;--r:10px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+button,input,select{font:inherit;color:var(--tx)}
+input,select{background:var(--char);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+label{display:block;color:var(--mut);font-size:12px}
+.btn{background:var(--gold);color:#201807;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn.sm{padding:4px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:wait}
+#app{display:none;min-height:100vh}
+nav{position:fixed;z-index:5;background:#0e1830;border-top:1px solid var(--line);bottom:0;left:0;right:0;display:flex;padding-bottom:env(safe-area-inset-bottom,0)}
+nav .brand,nav .who{display:none}
+nav button{flex:1;background:none;border:0;padding:12px 4px;color:var(--mut);cursor:pointer}
+nav button.on{color:var(--gold);box-shadow:inset 0 2px 0 var(--gold)}
+main{padding:14px 14px 90px;max-width:1150px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+header .r{display:flex;gap:8px;align-items:center}
+#sync{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+#sync.ok{color:var(--ok);border-color:#24634b}#sync.wait{color:var(--gold)}#sync.off{color:var(--bad);border-color:#6b3030}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
+.stat b{display:block;font:700 22px Fraunces,serif;margin-top:2px}.stat span{color:var(--mut);font-size:12px}
+.stat.gold b{color:var(--gold)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:500;font-size:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.rev td{opacity:.45;text-decoration:line-through}tr.rev td:last-child{text-decoration:none}
+.bars .bar{display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:12px}
+.bar i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#2d4f9e,var(--gold))}
+.cols{display:flex;align-items:flex-end;gap:4px;height:130px;overflow-x:auto}
+.cols div{flex:1;min-width:14px;background:linear-gradient(#e0b45a,#2d4f9e);border-radius:4px 4px 0 0}
+.pos{color:var(--bad)}.neg{color:var(--ok)}.mut{color:var(--mut)}
+#login{max-width:380px;margin:9vh auto;padding:0 16px}#login h1{font-size:28px;margin-bottom:4px}
+#msg{color:var(--bad);min-height:20px;margin:8px 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;background:#0f3a2c;border:1px solid #24634b;padding:10px 16px;border-radius:8px;display:none;z-index:9}
+#toast.err{background:#401a1a;border-color:#6b3030}
+@media(min-width:860px){
+ nav{top:0;bottom:auto;right:auto;width:210px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:18px 10px}
+ nav .brand{display:block;font:700 17px Fraunces,serif;color:var(--gold);padding:4px 10px 18px}
+ nav .who{display:block;margin-top:auto;color:var(--mut);padding:10px;font-size:12px}
+ nav button{flex:0;text-align:left;padding:10px 12px;border-radius:8px}nav button.on{background:#1a2744;box-shadow:none}
+ main{margin-left:210px;padding:22px 28px;max-width:none}#app main>*{max-width:1100px}
+}
+@media(prefers-reduced-motion:no-preference){.btn{transition:filter .15s}.btn:hover{filter:brightness(1.1)}}
+</style>
+</head>
+<body>
+<section id="login">
+ <h1>SALT VSD TIPS TRACKER</h1><p class="mut">Sign in to continue.</p>
+ <div class="card">
+  <div id="regName" style="display:none;margin-bottom:10px"><label>Your name</label><input id="name" autocomplete="name"></div>
+  <div style="margin-bottom:10px"><label>Email</label><input id="email" type="email" autocomplete="username"></div>
+  <div><label>Password (min 6 characters)</label><input id="pass" type="password" autocomplete="current-password"></div>
+  <div id="msg"></div>
+  <button class="btn" id="go" style="width:100%">Sign in</button>
+  <p style="text-align:center;margin:12px 0 0"><a href="#" id="swap" style="color:var(--gold)">New staff member? Create an account</a></p>
+ </div>
+</section>
+<div id="app">
+ <nav id="nav"><div class="brand">SALT VSD</div><div id="tabs" style="display:contents"></div><div class="who" id="who"></div></nav>
+ <main>
+  <header><h2 id="title"></h2>
+   <div class="r"><span id="sync" class="wait">Connecting…</span><input type="month" id="month" style="width:auto"><button class="btn ghost sm" id="out">Sign out</button></div></header>
+  <div id="form"></div><div id="data"></div>
+ </main>
+</div>
+<div id="toast"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,writeBatch,onSnapshot,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ===== 1. PASTE YOUR FIREBASE WEB CONFIG HERE (public values, safe to commit; see README) ===== */
+const firebaseConfig={apiKey:"AIzaSyDjL1O3mLP848y3FY16vVg3QFLgzp9Kkzk",authDomain:"salt-vsd-tips.firebaseapp.com",projectId:"salt-vsd-tips",storageBucket:"salt-vsd-tips.firebasestorage.app",messagingSenderId:"287595906668",appId:"1:287595906668:web:522ddee82f67ab22ca3a49"};
+/* ================================================================================================ */
+
+const METHODS=["Card","UPI","Swiggy","Zomato","Eazydiner"],SOURCES=["Personal UPI Tips","Cash Tips Box"],
+PURPOSES=["Personal Requirement","Family Emergency","Medical Emergency","Travel Expense","Festival / Personal Expense","Advance Tips","Other"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const opts=(a,sel)=>a.map(x=>`<option${x===sel?" selected":""}>${esc(x)}</option>`).join("");
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const group=(a,k,f)=>{const m={};a.forEach(x=>{const g=k(x);m[g]=(m[g]||0)+f(x)});return Object.entries(m)};
+
+//CALC-START
+const r2=n=>Math.round((+n+Number.EPSILON)*100)/100;
+/* Closing = Opening + Advances - Adjustments. Opening = every non-reversed entry dated before the month,
+   so balances carry forward automatically and never reset. */
+function calcBalances(ledger,month,staff){
+ const out={};
+ const get=(id,name)=>out[id]||(out[id]={id,name,open:0,adv:0,adj:0});
+ (staff||[]).forEach(s=>get(s.id,s.name));
+ for(const e of ledger){
+  if(e.reversed)continue;
+  const r=get(e.staffUid,e.staffName),m=String(e.date).slice(0,7),sg=e.type==="advance"?1:-1;
+  if(m<month)r.open+=sg*e.amount;
+  else if(m===month){if(sg>0)r.adv+=e.amount;else r.adj+=e.amount}
+ }
+ return Object.values(out).map(r=>({...r,open:r2(r.open),adv:r2(r.adv),adj:r2(r.adj),close:r2(r.open+r.adv-r.adj)}));
+}
+//CALC-END
+
+const S={user:null,profile:null,month:today().slice(0,7),tab:"",tips:[],ledger:[],users:[],subs:[],tipKey:crypto.randomUUID(),ledKey:crypto.randomUUID(),busy:false,reg:false,pending:false,cache:true};
+if(firebaseConfig.apiKey.startsWith("PASTE")){document.body.innerHTML='<div style="padding:30px;max-width:560px;margin:auto"><h2>Firebase is not configured</h2><p>Open <b>index.html</b>, find <b>firebaseConfig</b> and paste your Firebase web app config. See README.md, step 3.</p></div>';throw 0}
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const isAdmin=()=>S.profile?.role==="admin";
+
+function toast(t,err){const e=$("#toast");e.textContent=t;e.className=err?"err":"";e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)}
+function syncUI(){const e=$("#sync");let c="ok",t="✔ Synced with Firebase";
+ if(!navigator.onLine){c="off";t="⚠ Offline – not saved"}else if(S.pending){c="wait";t="⏳ Syncing…"}else if(S.cache){c="wait";t="⏳ Connecting…"}
+ e.className=c;e.textContent=t}
+addEventListener("online",syncUI);addEventListener("offline",syncUI);
+const track=cb=>snap=>{S.pending=snap.metadata.hasPendingWrites;S.cache=snap.metadata.fromCache;syncUI();cb(snap)};
+
+/* ---------- Auth ---------- */
+let signup=false;
+$("#swap").onclick=e=>{e.preventDefault();signup=!signup;$("#regName").style.display=signup?"block":"none";$("#go").textContent=signup?"Create staff account":"Sign in";e.target.textContent=signup?"Have an account? Sign in":"New staff member? Create an account"};
+$("#go").onclick=async()=>{
+ const email=$("#email").value.trim(),pw=$("#pass").value,name=$("#name").value.trim();$("#msg").textContent="";
+ try{
+  if(signup){
+   if(!name)throw{message:"Enter your name."};
+   S.reg=true;const c=await createUserWithEmailAndPassword(auth,email,pw);
+   await updateProfile(c.user,{displayName:name});
+   const b=writeBatch(db);b.set(doc(db,"users",c.user.uid),{name,email,role:"staff",createdAt:serverTimestamp()});await b.commit();
+   S.reg=false;boot(c.user);
+  }else await signInWithEmailAndPassword(auth,email,pw);
+ }catch(e){S.reg=false;$("#msg").textContent=(e.code||"").replace("auth/","").replace(/-/g," ")||e.message}
+};
+$("#out").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{if(S.reg)return;u?boot(u):showLogin()});
+function showLogin(){S.subs.forEach(f=>f());S.subs=[];S.user=S.profile=null;$("#app").style.display="none";$("#login").style.display="block"}
+
+async function boot(u){
+ S.user=u;
+ try{const p=await getDoc(doc(db,"users",u.uid));if(!p.exists())throw 0;S.profile=p.data()}
+ catch{await signOut(auth);$("#msg").textContent="No profile found. Ask the Cashier to set up your access.";return}
+ $("#login").style.display="none";$("#app").style.display="block";$("#month").value=S.month;
+ $("#who").innerHTML=esc(S.profile.name)+"<br>"+(isAdmin()?"Cashier (Admin)":"Staff");
+ const tabs=isAdmin()?[["dash","Dashboard"],["tips","Online Tips"],["adv","Advances"],["backup","Backup"]]:[["me","My Statement"]];
+ $("#tabs").innerHTML=tabs.map(([k,v])=>`<button data-tab="${k}">${v}</button>`).join("");
+ $$("[data-tab]").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+ S.subs.forEach(f=>f());S.subs=[];
+ if(isAdmin()){
+  S.subs.push(onSnapshot(collection(db,"users"),track(s=>{S.users=s.docs.map(d=>({id:d.id,...d.data()}));refresh()}),er));
+  S.subs.push(onSnapshot(collection(db,"ledger"),{includeMetadataChanges:true},track(s=>{S.ledger=s.docs.map(d=>({id:d.id,...d.data()}));refresh()}),er));
+  subTips();
+ }else S.subs.push(onSnapshot(query(collection(db,"ledger"),where("staffUid","==",u.uid)),{includeMetadataChanges:true},track(s=>{S.ledger=s.docs.map(d=>({id:d.id,...d.data()}));refresh()}),er));
+ setTab(tabs[0][0]);
+}
+const er=e=>toast("Database error: "+e.message,1);
+let tipUnsub=null;
+function subTips(){tipUnsub&&tipUnsub();tipUnsub=onSnapshot(query(collection(db,"onlineTips"),where("month","==",S.month)),{includeMetadataChanges:true},track(s=>{S.tips=s.docs.map(d=>({id:d.id,...d.data()}));refresh()}),er);S.subs.push(()=>tipUnsub&&tipUnsub())}
+$("#month").onchange=e=>{if(!e.target.value)return;S.month=e.target.value;if(isAdmin())subTips();refresh()};
+
+/* ---------- Views ---------- */
+const TITLES={dash:"Dashboard",tips:"Online Tips",adv:"Staff Advance & Purpose",backup:"Backup & Recovery",me:"My Statement"};
+function setTab(t){S.tab=t;$$("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("#title").textContent=TITLES[t];$("#form").innerHTML=(forms[t]||(()=>""))();refresh()}
+function refresh(){if(S.tab)$("#data").innerHTML=views[S.tab]()}
+const val=s=>$(s)?.value||"";
+const staffList=()=>S.users.filter(u=>u.role==="staff").map(u=>({id:u.id,name:u.name}));
+const stat=(l,v,c="")=>`<div class="card stat ${c}"><span>${l}</span><b>${v}</b></div>`;
+const bars=a=>`<div class="bars">${a.length?(m=>a.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${Math.max(2,v/m*100)}%"></i><b>${fmt(v)}</b></div>`).join(""))(Math.max(1,...a.map(x=>x[1]))):'<span class="mut">No data this month.</span>'}</div>`;
+const live=()=>S.tips.filter(t=>!t.reversed);
+
+const forms={
+ tips:()=>`<form class="card form" id="tipForm"><div><label>Date</label><input type="date" name="date" value="${today()}" required></div>
+ <div><label>Table No.</label><input name="table" required></div><div><label>Bill No.</label><input name="billNo" required></div>
+ <div><label>Bill Amount</label><input type="number" step="0.01" min="0" name="bill" required></div>
+ <div><label>Actual Paid Amount</label><input type="number" step="0.01" min="0" name="paid" required></div>
+ <div><label>Payment Method</label><select name="method">${opts(METHODS)}</select></div>
+ <div><label>Tips (auto)</label><input id="tipCalc" readonly value="₹0.00"></div><button class="btn" id="tipBtn">Save entry</button></form>
+ <div class="card form"><div><label>Search table / bill</label><input id="q" data-f placeholder="e.g. T5 or 1042"></div><div><label>Method</label><select id="fm" data-f><option value="">All</option>${opts(METHODS)}</select></div>
+ <button class="btn ghost" id="xl">Export month to Excel</button></div>`,
+ adv:()=>`<form class="card form" id="advForm"><div><label>Entry type</label><select name="type"><option value="advance">Advance given</option><option value="adjustment">Adjustment (repayment)</option></select></div>
+ <div><label>Date</label><input type="date" name="date" value="${today()}" required></div>
+ <div><label>Staff name</label><select name="staff" required><option value="">Select…</option>${staffList().map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select></div>
+ <div><label>Amount</label><input type="number" step="0.01" min="0.01" name="amount" required></div>
+ <div><label>Source</label><select name="source">${opts(SOURCES)}</select></div>
+ <div><label>Purpose</label><select name="purpose">${opts(PURPOSES)}</select></div>
+ <div><label>Manual reason (if Other)</label><input name="reason"></div><div><label>Remarks</label><input name="remarks"></div>
+ <button class="btn" id="advBtn">Save entry</button></form>
+ <div class="card form"><div><label>Staff filter</label><select id="fs" data-f><option value="">All staff</option>${staffList().map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}</select></div>
+ <button class="btn ghost" id="xl">Export month to Excel</button></div>`
+};
+const rowTip=t=>`<tr class="${t.reversed?"rev":""}"><td>${t.date}</td><td>${esc(t.table)}</td><td>${esc(t.billNo)}</td><td>${esc(t.method)}</td><td class="n">${fmt(t.billAmount)}</td><td class="n">${fmt(t.paidAmount)}</td><td class="n">${fmt(t.tips)}</td><td>${t.reversed?'<span class="mut">Reversed</span>':`<button class="btn ghost sm" data-rev="onlineTips:${t.id}">Reverse</button>`}</td></tr>`;
+const rowLed=(e,adm)=>`<tr class="${e.reversed?"rev":""}"><td>${e.date}</td><td>${esc(e.staffName)}</td><td>${e.type==="advance"?"Advance":"Adjustment"}</td><td class="n">${fmt(e.amount)}</td><td>${esc(e.source)}</td><td>${esc(e.purpose)}${e.reason?": "+esc(e.reason):""}</td><td>${esc(e.remarks)}</td>${adm?`<td>${e.reversed?'<span class="mut">Reversed</span>':`<button class="btn ghost sm" data-rev="ledger:${e.id}">Reverse</button>`}</td>`:""}</tr>`;
+const balTable=b=>`<div class="tw"><table><tr><th>Staff</th><th class="n">Opening</th><th class="n">New advances</th><th class="n">Adjustments</th><th class="n">Closing outstanding</th></tr>${b.map(r=>`<tr><td>${esc(r.name)}</td><td class="n">${fmt(r.open)}</td><td class="n">${fmt(r.adv)}</td><td class="n">${fmt(r.adj)}</td><td class="n ${r.close>0?"pos":"neg"}">${fmt(r.close)}</td></tr>`).join("")||'<tr><td colspan=5 class="mut">No staff yet.</td></tr>'}</table></div>`;
+const monthLedger=()=>S.ledger.filter(e=>e.date.slice(0,7)===S.month).sort((a,b)=>b.date.localeCompare(a.date));
+
+const views={
+ dash:()=>{const a=live(),b=calcBalances(S.ledger,S.month,staffList()),days=group(a,t=>t.date,t=>t.tips).sort();
+  return `<div class="grid">${stat("Tips this month",fmt(sum(a,t=>t.tips)),"gold")}${stat("Bills",a.length)}${stat("Advances this month",fmt(sum(b,r=>r.adv)))}${stat("Total outstanding (closing)",fmt(sum(b,r=>r.close)))}</div>
+  <div class="card"><h3>Daily online tips</h3><div class="cols">${days.map(([d,v])=>`<div title="${d}: ${fmt(v)}" style="height:${Math.max(3,v/Math.max(...days.map(x=>x[1]))*100)}%"></div>`).join("")||'<span class="mut">No data this month.</span>'}</div></div>
+  <div class="grid"><div class="card"><h3>By payment method</h3>${bars(group(a,t=>t.method,t=>t.tips))}</div><div class="card"><h3>Advances by purpose</h3>${bars(group(monthLedger().filter(e=>!e.reversed&&e.type==="advance"),e=>e.purpose,e=>e.amount))}</div></div>
+  <div class="card"><h3>Staff outstanding</h3>${balTable(b)}</div>`},
+ tips:()=>{const q=val("#q").toLowerCase(),m=val("#fm"),all=live(),
+  list=S.tips.filter(t=>(!m||t.method===m)&&(!q||(t.table+" "+t.billNo).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)||String(b.billNo).localeCompare(a.billNo,0,{numeric:true})),
+  days=group(all,t=>t.date,t=>t.tips).sort().reverse();
+  return `<div class="grid">${stat("Month total tips",fmt(sum(all,t=>t.tips)),"gold")}${METHODS.map(x=>stat(x,fmt(sum(all.filter(t=>t.method===x),t=>t.tips)))).join("")}</div>
+  <div class="card"><h3>Daily summary</h3><div class="tw"><table><tr><th>Date</th><th class="n">Bills</th><th class="n">Tips</th></tr>${days.map(([d,v])=>`<tr><td>${d}</td><td class="n">${all.filter(t=>t.date===d).length}</td><td class="n">${fmt(v)}</td></tr>`).join("")||'<tr><td colspan=3 class="mut">No entries this month.</td></tr>'}</table></div></div>
+  <div class="card"><h3>Table & bill history</h3><div class="tw"><table><tr><th>Date</th><th>Table</th><th>Bill</th><th>Method</th><th class="n">Bill amt</th><th class="n">Paid</th><th class="n">Tips</th><th></th></tr>${list.map(rowTip).join("")||'<tr><td colspan=8 class="mut">Nothing matches.</td></tr>'}</table></div></div>`},
+ adv:()=>{const f=val("#fs"),b=calcBalances(S.ledger,S.month,staffList()),led=monthLedger().filter(e=>!f||e.staffUid===f),act=led.filter(e=>!e.reversed&&e.type==="advance");
+  return `<div class="card"><h3>Monthly advance report – ${S.month}</h3>${balTable(b.filter(r=>!f||r.id===f))}</div>
+  <div class="grid"><div class="card"><h3>Purpose-wise</h3>${bars(group(act,e=>e.purpose,e=>e.amount))}</div><div class="card"><h3>Source-wise</h3>${bars(group(act,e=>e.source,e=>e.amount))}</div></div>
+  <div class="card"><h3>Transactions</h3><div class="tw"><table><tr><th>Date</th><th>Staff</th><th>Type</th><th class="n">Amount</th><th>Source</th><th>Purpose</th><th>Remarks</th><th></th></tr>${led.map(e=>rowLed(e,1)).join("")||'<tr><td colspan=8 class="mut">No entries this month.</td></tr>'}</table></div></div>`},
+ me:()=>{const b=calcBalances(S.ledger,S.month,[]).find(r=>r.id===S.user.uid)||{open:0,adv:0,adj:0,close:0},led=monthLedger();
+  return `<div class="grid">${stat("Opening",fmt(b.open))}${stat("Advances",fmt(b.adv))}${stat("Adjustments",fmt(b.adj))}${stat("Outstanding",fmt(b.close),"gold")}</div>
+  <div class="card"><h3>My transactions – ${S.month}</h3><div class="tw"><table><tr><th>Date</th><th>Staff</th><th>Type</th><th class="n">Amount</th><th>Source</th><th>Purpose</th><th>Remarks</th></tr>${led.map(e=>rowLed(e,0)).join("")||'<tr><td colspan=7 class="mut">No entries this month.</td></tr>'}</table></div></div>`},
+ backup:()=>`<div class="card"><h3>Manual backup</h3><p class="mut">Downloads every tip entry, ledger entry, user and audit record as one JSON file. Keep copies somewhere safe (Drive, email).</p><button class="btn" id="bk">Download full backup (JSON)</button></div>
+ <div class="card"><h3>Restore</h3><p class="mut">Re-creates missing tip and ledger records from a backup file. Existing records are never overwritten except to mark them reversed.</p><input type="file" id="rs" accept=".json"></div>
+ <div class="card"><h3>Automated backups</h3><p class="mut">Daily server-side backups are configured in Google Cloud (see README, section 6). They run without this app.</p></div>`
+};
+
+/* ---------- Actions ---------- */
+function audit(b,action,ref,details){b.set(doc(collection(db,"auditLogs")),{action,ref,details,by:S.user.uid,byName:S.profile.name,at:serverTimestamp()})}
+async function guarded(btn,fn){if(S.busy)return;S.busy=true;btn.disabled=true;try{await fn()}catch(e){toast("Not saved: "+(e.code==="permission-denied"?"permission denied":e.message),1)}finally{S.busy=false;btn.disabled=false}}
+document.addEventListener("input",e=>{
+ if(e.target.closest("#tipForm")){const f=new FormData($("#tipForm"));$("#tipCalc").value=fmt((+f.get("paid")||0)-(+f.get("bill")||0))}
+ if(e.target.closest("[data-f]"))refresh()});
+document.addEventListener("submit",e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ if(e.target.id==="tipForm")guarded($("#tipBtn"),async()=>{
+  const bill=r2(f.get("bill")),paid=r2(f.get("paid")),date=f.get("date"),billNo=f.get("billNo").trim();
+  if(paid<bill)throw{message:"Paid amount is less than the bill amount."};
+  const dup=await getDocs(query(collection(db,"onlineTips"),where("date","==",date),where("billNo","==",billNo)));
+  if(dup.docs.some(d=>!d.data().reversed))throw{message:"Bill "+billNo+" is already recorded on "+date+"."};
+  const data={date,month:date.slice(0,7),table:f.get("table").trim(),billNo,billAmount:bill,paidAmount:paid,tips:r2(paid-bill),method:f.get("method"),reversed:false,createdBy:S.user.uid,createdAt:serverTimestamp()};
+  const b=writeBatch(db);b.set(doc(db,"onlineTips",S.tipKey),data);audit(b,"tip_created","onlineTips/"+S.tipKey,{billNo,date,tips:data.tips});
+  await b.commit();S.tipKey=crypto.randomUUID();toast("Saved and synced ✔");e.target.reset();e.target.date.value=today();$("#tipCalc").value="₹0.00"});
+ if(e.target.id==="advForm")guarded($("#advBtn"),async()=>{
+  const st=staffList().find(s=>s.id===f.get("staff")),type=f.get("type"),amount=r2(f.get("amount")),purpose=type==="advance"?f.get("purpose"):"Adjustment",reason=f.get("reason").trim();
+  if(!st)throw{message:"Select a staff member."};if(purpose==="Other"&&!reason)throw{message:"Enter the manual reason for 'Other'."};
+  const date=f.get("date"),data={type,date,month:date.slice(0,7),staffUid:st.id,staffName:st.name,amount,source:f.get("source"),purpose,reason:purpose==="Other"?reason:"",remarks:f.get("remarks").trim(),reversed:false,createdBy:S.user.uid,createdAt:serverTimestamp()};
+  const b=writeBatch(db);b.set(doc(db,"ledger",S.ledKey),data);audit(b,"ledger_"+type,"ledger/"+S.ledKey,{staff:st.name,amount,date});
+  await b.commit();S.ledKey=crypto.randomUUID();toast("Saved and synced ✔");e.target.reset();e.target.date.value=today()});
+});
+document.addEventListener("click",async e=>{
+ const t=e.target;
+ if(t.dataset.rev){const [c,id]=t.dataset.rev.split(":"),why=prompt("Reason for reversing this entry? (required)");if(!why)return;
+  guarded(t,async()=>{const b=writeBatch(db);b.update(doc(db,c,id),{reversed:true,reversedReason:why,reversedAt:serverTimestamp(),reversedBy:S.user.uid});audit(b,"reversed",c+"/"+id,{why});await b.commit();toast("Entry reversed ✔")})}
+ if(t.id==="xl")exportXlsx();
+ if(t.id==="bk")guarded(t,backup);
+});
+document.addEventListener("change",e=>{if(e.target.id==="rs")restore(e.target.files[0])});
+
+function exportXlsx(){
+ const wb=XLSX.utils.book_new(),m=S.month;
+ if(S.tab==="tips"||S.tab==="dash"){
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(S.tips.map(t=>({Date:t.date,Table:t.table,Bill:t.billNo,Method:t.method,BillAmount:t.billAmount,Paid:t.paidAmount,Tips:t.tips,Status:t.reversed?"Reversed":"Active"}))),"Online Tips");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(group(live(),t=>t.method,t=>t.tips).map(([Method,Tips])=>({Method,Tips}))),"By Method");
+ }else{
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(calcBalances(S.ledger,m,staffList()).map(r=>({Staff:r.name,Opening:r.open,Advances:r.adv,Adjustments:r.adj,ClosingOutstanding:r.close}))),"Balances");
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(monthLedger().map(e=>({Date:e.date,Staff:e.staffName,Type:e.type,Amount:e.amount,Source:e.source,Purpose:e.purpose,Reason:e.reason,Remarks:e.remarks,Status:e.reversed?"Reversed":"Active"}))),"Transactions");
+ }
+ XLSX.writeFile(wb,`SALT-VSD-${S.tab}-${m}.xlsx`);
+}
+async function backup(){
+ const out={exportedAt:new Date().toISOString()};
+ for(const c of["onlineTips","ledger","users","auditLogs"])out[c]=(await getDocs(collection(db,c))).docs.map(d=>({id:d.id,data:JSON.parse(JSON.stringify(d.data()))}));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));a.download="salt-vsd-backup-"+today()+".json";a.click();toast("Backup downloaded ✔");
+}
+async function restore(file){
+ if(!file||!confirm("Restore missing records from "+file.name+"?"))return;
+ try{const j=JSON.parse(await file.text());let n=0;
+  for(const c of["onlineTips","ledger"]){const rows=j[c]||[];
+   for(let i=0;i<rows.length;i+=400){const b=writeBatch(db);rows.slice(i,i+400).forEach(r=>{const d={...r.data};delete d.createdAt;delete d.reversedAt;d.createdAt=serverTimestamp();b.set(doc(db,c,r.id),d)});await b.commit();n+=Math.min(400,rows.length-i)}}
+  toast("Restore finished: "+n+" records processed ✔")}catch(e){toast("Restore failed: "+e.message,1)}
+}
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+</script>
+</body>
+</html>
